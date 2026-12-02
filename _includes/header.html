@@ -1,0 +1,15 @@
+				<!-- Top bar -->
+					<header id="topbar">
+						<a class="brand" href="{{ '/' | relative_url }}">
+							{%- if site.logo_icon %}<img class="brand-logo" src="{{ site.logo_icon | relative_url }}" alt="" />{% endif -%}
+							<span>{{ site.title }}</span>
+						</a>
+						<nav id="nav" aria-label="Main">
+							<ul class="nav-links">
+{%- for item in site.data.navigation %}
+								<li><a href="{{ item.url | prepend: '/' | relative_url }}" class="{% if page.path == item.url %}active{% endif %}{% if item.cta %} cta{% endif %}">{{ item.title }}</a></li>
+{%- endfor %}
+							</ul>
+						</nav>
+						<button class="nav-toggle" aria-controls="nav" aria-expanded="false"><span class="fas fa-bars" aria-hidden="true"></span><span class="sr-only">Menu</span></button>
+					</header>

@@ -1,0 +1,18 @@
+# ---------------------------------------------------------------------------
+# NESSEE presentation links. This file lives ONLY in the PRIVATE repository
+# "nessee-private" (as presentations.yml at the top level).
+# After editing it, re-run the "Build and deploy NESSEE" workflow in the public
+# nessee repo (Actions tab → Run workflow) to update the site.
+#
+# One entry per workshop, newest first:
+#   workshop: name shown as the heading
+#   talks:    title, speaker, affiliation (optional), link (Google Drive share link)
+# Google Drive files should be shared as "Anyone with the link can view".
+# ---------------------------------------------------------------------------
+
+- workshop: NESSEE Workshop 1 (2027)
+  talks:
+    - title: Example talk title
+      speaker: Dr A. Speaker
+      affiliation: University of Somewhere
+      link: https://drive.google.com/file/d/EXAMPLE/view?usp=sharing

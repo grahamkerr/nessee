@@ -1,0 +1,7 @@
+{%- comment -%} Row of profile icons, from `profiles` in _config.yml, plus an email link. {%- endcomment -%}
+<ul class="social-links">
+{%- for p in site.profiles %}
+	<li><a href="{{ p.url }}" title="{{ p.label }}"><span class="{{ p.icon }}" aria-hidden="true"></span><span class="label">{{ p.label }}</span></a></li>
+{%- endfor %}
+	<li><a href="{{ '/join.html' | relative_url }}" class="email-link" title="Email" data-user="{{ site.contact.email_user }}" data-domain="{{ site.contact.email_domain }}" data-subject=""><span class="fas fa-envelope" aria-hidden="true"></span><span class="label">Email</span></a></li>
+</ul>

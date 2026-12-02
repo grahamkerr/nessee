@@ -1,0 +1,19 @@
+				<!-- Footer -->
+					<footer id="site-footer">
+						<div class="inner">
+							<div class="footer-main">
+								<div class="footer-address">
+									<strong>{{ site.title }}</strong>: {{ site.tagline }}<br />
+									Organised from the {{ site.contact.address | join: ", " }}
+								</div>
+								<ul class="social-links">
+{%- for p in site.profiles %}
+									<li><a href="{{ p.url }}"><span class="{{ p.icon }}" aria-hidden="true"></span><span class="label">{{ p.label }}</span></a></li>
+{%- endfor %}
+									<li><a href="{{ site.host.url }}"><span class="fas fa-user" aria-hidden="true"></span><span class="label">{{ site.host.label }}</span></a></li>
+									<li><a href="{{ '/contact.html' | relative_url }}" class="email-link" data-user="{{ site.contact.email_user }}" data-domain="{{ site.contact.email_domain }}" data-subject="NESSEE"><span class="fas fa-envelope" aria-hidden="true"></span><span class="label">Email</span></a></li>
+								</ul>
+							</div>
+							<p class="footer-credit">{{ site.footer_credit }}</p>
+						</div>
+					</footer>

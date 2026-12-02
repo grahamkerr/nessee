@@ -1,0 +1,44 @@
+---
+layout: default
+title: Contact
+description: "Contact the NESSEE organisers."
+---
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>Contact</h2>
+								<p><strong>Questions about NESSEE or its workshops? Get in touch with the organisers.</strong></p>
+							</div>
+						</header>
+
+						<section class="wrapper">
+							<div class="inner join-split">
+								<div>
+									<h3 class="major">Get in touch</h3>
+									<p>&lt;placeholder text&gt;</p>
+									<ul class="actions">
+										<li>{% include email-button.html label="Email the organisers" subject="NESSEE" %}</li>
+									</ul>
+									<noscript><p>Email: {{ site.contact.email_display }}</p></noscript>
+									<!-- Optional: add a mailing-list sign-up link here, e.g.
+									<p><a href="https://..." class="button">Join the mailing list</a></p> -->
+								</div>
+								<div class="card">
+									<h4>Postal address</h4>
+									<p>{{ site.contact.address | join: "<br />" }}</p>
+								</div>
+							</div>
+						</section>
+
+						<section class="wrapper shade">
+							<div class="inner">
+								<h3 class="major">Organisers</h3>
+								<div class="people-grid">
+{%- for person in site.data.organisers %}
+									{% include person-card.html person=person %}
+{%- endfor %}
+								</div>
+							</div>
+						</section>
+					</section>

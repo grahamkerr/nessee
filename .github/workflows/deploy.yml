@@ -1,0 +1,96 @@
+# Builds the NESSEE site, adds the presentation links from the PRIVATE repo,
+# password-protects the Presentations page with StatiCrypt, and publishes to GitHub Pages.
+#
+# One-time setup (see README.md):
+#   Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   Settings → Secrets and variables → Actions → New repository secret:
+#     NESSEE_PASSWORD     the password participants type to open the Presentations page
+#     PRIVATE_REPO_TOKEN  a fine-grained token with read-only "Contents" access to nessee-private
+
+name: Build and deploy NESSEE
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Check out the presentation links (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/nessee-private
+          token: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          path: _private_checkout
+        continue-on-error: true
+
+      - name: Add the presentation links to the build
+        run: |
+          if [ -f _private_checkout/presentations.yml ]; then
+            cp _private_checkout/presentations.yml _data/presentations.yml
+            echo "Presentation links added."
+          else
+            echo "::warning::No presentations.yml found in nessee-private; the Presentations page will be empty."
+          fi
+          rm -rf _private_checkout
+
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      # (The fixed --salt below isn't secret. It keeps "Remember me" working across site updates.)
+      - name: Password-protect the Presentations page (StatiCrypt)
+        env:
+          NESSEE_PASSWORD: ${{ secrets.NESSEE_PASSWORD }}
+        run: |
+          if [ -z "$NESSEE_PASSWORD" ]; then
+            echo "::error::The NESSEE_PASSWORD secret is not set. Stopping so the links are never published unprotected."
+            exit 1
+          fi
+          sudo chown -R "$(id -u):$(id -g)" _site
+          npx --yes staticrypt@3 _site/presentations.html \
+            -p "$NESSEE_PASSWORD" --short -d _site --config false --remember 30 \
+            --salt a0776ba557adb65495701314a9289088 \
+            --template-title "NESSEE presentations" \
+            --template-instructions "Slides from NESSEE workshops are for participants. Enter the password you were given." \
+            --template-button "Unlock" \
+            --template-placeholder "Password" \
+            --template-color-primary "#f5a623" \
+            --template-color-secondary "#0a0f2c"
+          # safety check: the published page must not contain a plain Google Drive link
+          if grep -q "drive.google.com\|docs.google.com" _site/presentations.html; then
+            echo "::error::Unencrypted links found in presentations.html; stopping."
+            exit 1
+          fi
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

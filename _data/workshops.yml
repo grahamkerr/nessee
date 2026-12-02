@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# Workshops: the Workshops page (and the "next workshop" box on About) are built from this.
+# Newest first.
+#   status:   upcoming | past
+#   dates, location, format: shown as written ("TBC" is fine)
+#   summary:  a few sentences (HTML allowed)
+#   links:    optional {label, url} pairs, e.g. Registration, Programme, Venue
+# ---------------------------------------------------------------------------
+
+- title: NESSEE Workshop 1
+  status: upcoming
+  dates: TBC 2027
+  location: University of Glasgow, UK
+  format: In person
+  summary: "&lt;placeholder text&gt;"
+  # links:
+  #   - label: Registration
+  #     url: https://...
+  #   - label: Programme
+  #     url: https://...

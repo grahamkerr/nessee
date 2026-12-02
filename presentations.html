@@ -1,0 +1,47 @@
+---
+layout: default
+title: Presentations
+description: "Slides from NESSEE workshops (password protected)."
+sitemap: false
+---
+{%- comment -%}
+  This page is PASSWORD PROTECTED when the site is published: the GitHub Actions workflow
+  (.github/workflows/deploy.yml) encrypts it with StatiCrypt after building.
+  The links come from presentations.yml in the PRIVATE repository nessee-private;
+  they are never stored in this public repository.
+{%- endcomment %}
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>Presentations</h2>
+								<p><strong>Slides from NESSEE workshops, for participants</strong></p>
+							</div>
+						</header>
+
+						<section class="wrapper">
+							<div class="inner">
+{%- if site.data.presentations and site.data.presentations.size > 0 %}
+								<p class="sub">Slides are shared with permission of the speakers. Please don't redistribute them without asking the speaker first.</p>
+								<div class="year-groups">
+{%- for ws in site.data.presentations %}
+									<details class="year-group"{% if forloop.first %} open{% endif %}>
+										<summary>{{ ws.workshop }} <span class="count">{{ ws.talks.size }} {% if ws.talks.size == 1 %}talk{% else %}talks{% endif %}</span></summary>
+										<ul class="pub-list">
+{%- for t in ws.talks %}
+											<li class="pub">
+												<span class="pub-title">{{ t.title }}</span>
+												<span class="pub-venue">{{ t.speaker }}{% if t.affiliation %} ({{ t.affiliation }}){% endif %}</span>
+												{%- if t.link %}<span class="pub-links"><a href="{{ t.link }}">Slides</a></span>{% endif %}
+											</li>
+{%- endfor %}
+										</ul>
+									</details>
+{%- endfor %}
+								</div>
+{%- else %}
+								<p class="sub">Slides will appear here after each workshop.</p>
+{%- endif %}
+							</div>
+						</section>
+					</section>

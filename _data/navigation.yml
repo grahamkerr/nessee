@@ -1,0 +1,12 @@
+# Top-bar menu for the NESSEE site, in order. `cta: true` makes a highlighted button.
+- title: About
+  url: index.html
+- title: Workshops
+  url: workshops.html
+- title: News
+  url: news.html
+- title: Presentations
+  url: presentations.html
+- title: Contact
+  url: contact.html
+  cta: true

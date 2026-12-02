@@ -1,0 +1,9 @@
+{%- comment -%}
+  An "email me" button. The address is assembled in the browser (see assets/js/custom.js),
+  so it never appears in the page source. Optional parameters:
+    label   – button text (default "Email Graham")
+    subject – pre-filled subject line
+{%- endcomment -%}
+<a href="{{ '/join.html' | relative_url }}" class="button primary email-link"
+   data-user="{{ site.contact.email_user }}" data-domain="{{ site.contact.email_domain }}"
+   data-subject="{{ include.subject | default: 'Working with the group' }}">{{ include.label | default: "Email Graham" }}</a>

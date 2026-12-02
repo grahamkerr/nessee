@@ -1,0 +1,21 @@
+{%- comment -%} One member of the group. Parameter: person (an entry from _data/people.yml). {%- endcomment -%}
+<article class="person">
+	{%- if include.person.photo %}
+	<img class="person-photo" src="{{ include.person.photo }}" alt="Photo of {{ include.person.name }}" />
+	{%- else %}
+	<div class="person-photo placeholder" aria-hidden="true"><span class="fas fa-user"></span></div>
+	{%- endif %}
+	<h4>{{ include.person.name }}</h4>
+	<p class="person-title">{{ include.person.title }}</p>
+	{%- if include.person.research %}
+	<p class="person-research">{{ include.person.research }}</p>
+	{%- endif %}
+	{%- if include.person.now %}
+	<p class="person-research">Now: {{ include.person.now }}</p>
+	{%- endif %}
+	{%- if include.person.links %}
+	<p class="person-links">
+		{%- for l in include.person.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor -%}
+	</p>
+	{%- endif %}
+</article>

@@ -1,0 +1,9 @@
+# Built site and caches
+_site/
+.jekyll-cache/
+.sass-cache/
+.DS_Store
+
+# The presentation links are kept in the PRIVATE repository (nessee-private) and are
+# only added during the GitHub Actions build. Never commit them to this public repo.
+_data/presentations.yml

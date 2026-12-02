@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# NESSEE: Network for Exploration and Study of Solar Energetic Events
+# Site settings. Published at https://grahamkerr.github.io/nessee/
+# ---------------------------------------------------------------------------
+title: NESSEE
+tagline: Network for Exploration and Study of Solar Energetic Events
+description: NESSEE (Network for Exploration and Study of Solar Energetic Events) is a workshop series on solar flares, coronal mass ejections and other energetic events.
+author: Graham S. Kerr
+lang: en_GB
+
+# This is a "project site", so it lives under /nessee on grahamkerr.github.io
+url: "https://grahamkerr.github.io"
+baseurl: "/nessee"
+
+# Logo (by Dr. Iain Hannah). The original is images/logo/NESSEE-logo.png (+ .pdf);
+#   logo:      web-sized copy used on the About page
+#   logo_icon: the round emblem used in the top bar, page headers and favicon
+logo: images/logo/NESSEE-logo-web.png
+logo_icon: images/logo/nessee-emblem.png
+
+# Contact details (footer and Contact page)
+contact:
+  address:
+    - School of Physics and Astronomy
+    - University of Glasgow
+    - Glasgow, G12 7QQ
+    - UK
+  email_display: graham.kerr.2-at-glasgow.ac.uk
+  # The email button is assembled by JavaScript so the address isn't in the page source
+  email_user: graham.kerr.2
+  email_domain: glasgow.ac.uk
+
+# Link back to the host's personal site (shown in the footer)
+host:
+  label: Graham S. Kerr
+  url: https://grahamkerr.github.io/
+
+# Profile links shown in the footer (same format as the personal site)
+profiles: []
+
+footer_credit: "NESSEE logo by Dr. Iain Hannah"
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /images/social-card.jpg
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - private-repo-template
+  - vendor

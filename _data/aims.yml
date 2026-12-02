@@ -1,0 +1,11 @@
+# NESSEE aims: shown as cards on the About page. DRAFT: edit freely.
+# icon = a Font Awesome 5 icon name (https://fontawesome.com/v5/search?m=free)
+- icon: fas fa-users
+  title: Build a community
+  text: Bring together researchers working on solar flares, coronal mass ejections and energetic particles, across modelling, observation and instrumentation.
+- icon: fas fa-exchange-alt
+  title: Connect models and observations
+  text: Focused discussion of where models succeed and fail against high-resolution data from current and upcoming missions.
+- icon: fas fa-seedling
+  title: Support early-career researchers
+  text: A friendly forum for students and postdocs to present their work, meet collaborators and start new projects.

@@ -1,0 +1,13 @@
+{%- comment -%} Lists news from _data/news.yml. Parameter: limit (optional). Tags come from _data/news_tags.yml. {%- endcomment -%}
+<ul class="news-list">
+{%- for item in site.data.news limit: include.limit %}
+	<li data-tags="{{ item.tags | join: ' ' }}">
+		<span class="news-date">{{ item.date }}
+			{%- for t in site.data.news_tags %}{% if item.tags contains t.id %}
+			<span class="news-tag" style="--c: {{ t.color }}">{{ t.label }}</span>
+			{%- endif %}{% endfor %}
+		</span>
+		<span class="news-text">{{ item.text }}{% if item.link %} <a href="{{ item.link }}" class="news-more">Read more</a>{% endif %}</span>
+	</li>
+{%- endfor %}
+</ul>

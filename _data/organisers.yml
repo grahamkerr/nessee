@@ -1,0 +1,15 @@
+# NESSEE organisers: shown on the Contact page. Same format as people.yml on the personal site.
+- name: Dr Graham S. Kerr
+  title: University of Glasgow
+  photo: https://grahamkerr.github.io/images/profpic.jpg   # taken from the personal site, so it updates automatically
+  research: Royal Society University Research Fellow
+  links:
+    - label: Website
+      url: https://grahamkerr.github.io/
+
+# - name: Dr Co-organiser
+#   title: Institution
+#   photo: images/organisers/name.jpg
+#   links:
+#     - label: Website
+#       url: https://...

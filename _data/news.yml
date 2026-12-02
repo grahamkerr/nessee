@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# NESSEE news, NEWEST FIRST. The About page shows the top 3; the News page shows all.
+#   date: shown as written (e.g. "Dec 2026")
+#   text: HTML allowed. For text over more than one line, write `text: >-` and indent
+#         the following lines by four spaces.
+#   link: optional "read more" URL (must start with https://)
+#   tags: optional list from _data/news_tags.yml, e.g. [workshops]
+# ---------------------------------------------------------------------------
+
+- date: Dec 2026
+  text: "&lt;placeholder text&gt;"
+  tags: [workshops]

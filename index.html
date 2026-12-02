@@ -1,0 +1,62 @@
+---
+layout: default
+title: About
+---
+				<!-- Hero: the NESSEE logo -->
+					<section id="hero" class="logo-hero">
+						<div class="inner">
+							<h1 class="sr-only">NESSEE: Network for Exploration and Study of Solar Energetic Events</h1>
+							<img class="hero-logo" src="{{ site.logo | relative_url }}" alt="NESSEE logo: Network for Exploration and Study of Solar Energetic Events" />
+							<p class="subtitle">A workshop series on solar flares and energetic events</p>
+							<p class="lead">&lt;placeholder text&gt;</p>
+							<ul class="actions">
+								<li><a href="workshops.html" class="button primary">Workshops</a></li>
+								<li><a href="contact.html" class="button">Get in touch</a></li>
+							</ul>
+						</div>
+					</section>
+
+				<!-- About -->
+					<section class="wrapper">
+						<div class="inner">
+							<h2>About NESSEE</h2>
+							<p>&lt;placeholder text&gt;</p>
+						</div>
+					</section>
+
+				<!-- Aims (edit in _data/aims.yml) -->
+					<section class="wrapper shade">
+						<div class="inner">
+							<h2>Aims</h2>
+							<div class="goal-grid">
+{%- for g in site.data.aims %}
+								<article class="goal">
+									<span class="{{ g.icon }} goal-icon" aria-hidden="true"></span>
+									<h4>{{ g.title }}</h4>
+									<p>{{ g.text }}</p>
+								</article>
+{%- endfor %}
+							</div>
+						</div>
+					</section>
+
+				<!-- Next workshop -->
+{%- assign upcoming = site.data.workshops | where: "status", "upcoming" %}
+{%- if upcoming.size > 0 %}
+					<section class="wrapper">
+						<div class="inner">
+							<h2>Next workshop</h2>
+							{% include workshop-card.html w=upcoming.first %}
+							<p><a href="workshops.html" class="more">All workshops →</a></p>
+						</div>
+					</section>
+{%- endif %}
+
+				<!-- News -->
+					<section class="wrapper shade">
+						<div class="inner">
+							<h2>Latest news</h2>
+							{% include news-list.html limit=3 %}
+							<p><a href="news.html" class="more">All news →</a></p>
+						</div>
+					</section>

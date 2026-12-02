@@ -1,0 +1,40 @@
+---
+layout: default
+title: Workshops
+description: "Upcoming and past NESSEE workshops on solar flares, coronal mass ejections and energetic events."
+---
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>Workshops</h2>
+								<p><strong>Upcoming and past NESSEE workshops</strong></p>
+							</div>
+						</header>
+{%- assign upcoming = site.data.workshops | where: "status", "upcoming" %}
+{%- assign past = site.data.workshops | where: "status", "past" %}
+
+						<section class="wrapper">
+							<div class="inner">
+								<h3 class="major">Upcoming</h3>
+{%- if upcoming.size > 0 %}
+								<div class="grant-cards">
+{%- for w in upcoming %}
+									{% include workshop-card.html w=w %}
+{%- endfor %}
+								</div>
+{%- else %}
+								<p class="sub">No workshops are scheduled at the moment. Check the <a href="news.html">News</a> page, or <a href="contact.html">get in touch</a>.</p>
+{%- endif %}
+
+{%- if past.size > 0 %}
+								<h3 class="major">Past workshops</h3>
+								<div class="grant-cards">
+{%- for w in past %}
+									{% include workshop-card.html w=w %}
+{%- endfor %}
+								</div>
+{%- endif %}
+							</div>
+						</section>
+					</section>
