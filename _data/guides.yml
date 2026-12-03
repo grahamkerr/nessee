@@ -32,6 +32,17 @@
       by: Graham Kerr
       # link: 
 
+- id: Sunpy-Intro
+  title: Introduction to Sunpy 
+  description: >-
+    An overview of sunpy, with some flare-specific examples. 
+  items:
+    - title: "An overview of SunPy, with one solar flare"
+      type: code
+      by: "Laura Hayes"
+      link: https://github.com/hayesla/nessee_sunpy/
+    
+
 # - id: radyn-intro
 #   title: Getting started with RADYN
 #   description: Lectures and example code from the PhD workshop.
