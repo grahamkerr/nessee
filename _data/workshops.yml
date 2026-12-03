@@ -1,18 +1,26 @@
 # ---------------------------------------------------------------------------
 # Workshops: the Workshops page (and the "next workshop" box on About) are built from this.
-# Newest first.
-#   status:   upcoming | past
+# Any order: the site sorts them by end date.
+#   end:      last day of the workshop, as YYYY-MM-DD (e.g. 2027-05-14). The site files the
+#             workshop under "Upcoming" until that day, and under "Past" from the day after,
+#             automatically (the site rebuilds itself every night).
+#             If the date isn't known yet, leave `end:` out and it stays under "Upcoming".
+#   status:   only needed for a workshop WITHOUT an end date that you want shown as past
 #   dates, location, format: shown as written ("TBC" is fine)
 #   summary:  a few sentences (HTML allowed)
 #   links:    optional {label, url} pairs, e.g. Registration, Programme, Venue
+#   presentations: optional ID of this workshop's box on the Presentations page. Adds a
+#             "Presentations" button that opens that workshop's slides directly. Use the
+#             same value as `id:` for the workshop in presentations.yml (in nessee-private).
 # ---------------------------------------------------------------------------
 
 - title: NESSEE PhD Workshop 
-  status: upcoming
+  end: 2026-12-03
   dates: 2nd-3rd Dec 2026
   location: University of Glasgow, UK
   format: In person
   summary: "&lt;placeholder text&gt;"
+  # presentations: phd-2026
   # links:
   #   - label: Registration
   #     url: https://...

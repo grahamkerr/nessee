@@ -5,12 +5,15 @@
 # nessee repo (Actions tab → Run workflow) to update the site.
 #
 # One entry per workshop, newest first:
+#   id:       short name with no spaces (e.g. phd-2026). Must match `presentations:` for the
+#             workshop in workshops.yml (public repo) so its button opens this box.
 #   workshop: name shown as the heading
 #   talks:    title, speaker, affiliation (optional), link (Google Drive share link)
 # Google Drive files should be shared as "Anyone with the link can view".
 # ---------------------------------------------------------------------------
 
-- workshop: NESSEE Workshop 1 (2027)
+- id: phd-2026
+  workshop: NESSEE PhD Workshop (Dec 2026)
   talks:
     - title: Example talk title
       speaker: Dr A. Speaker

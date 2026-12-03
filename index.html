@@ -42,12 +42,12 @@ title: About
 					</section>
 
 				<!-- Next workshop -->
-{%- assign upcoming = site.data.workshops | where: "status", "upcoming" %}
-{%- if upcoming.size > 0 %}
+{%- include sort-workshops.html %}
+{%- if upcoming_ws.size > 0 %}
 					<section class="wrapper">
 						<div class="inner">
 							<h2>Next workshop</h2>
-							{% include workshop-card.html w=upcoming.first %}
+							{% include workshop-card.html w=upcoming_ws.first state="upcoming" %}
 							<p><a href="workshops.html" class="more">All workshops →</a></p>
 						</div>
 					</section>

@@ -850,3 +850,6 @@ ul.workshop-meta li { margin: 0; }
 ul.workshop-meta .fas { color: var(--accent); margin-right: 0.3em; }
 
 .grant-cards + h3.major { margin-top: 2em; }
+
+/* keep a linked workshop box clear of the sticky top bar */
+details.year-group { scroll-margin-top: 80px; }

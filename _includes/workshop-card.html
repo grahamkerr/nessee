@@ -1,7 +1,7 @@
-{%- comment -%} One workshop from _data/workshops.yml. Parameter: w {%- endcomment -%}
+{%- comment -%} One workshop from _data/workshops.yml. Parameters: w, state ("upcoming" or "past") {%- endcomment -%}
 {%- assign w = include.w -%}
-<article class="card workshop{% if w.status == 'upcoming' %} upcoming{% endif %}">
-	<span class="grant-funder">{% if w.status == 'upcoming' %}Upcoming{% else %}Past workshop{% endif %}</span>
+<article class="card workshop{% if include.state == 'upcoming' %} upcoming{% endif %}">
+	<span class="grant-funder">{% if include.state == 'upcoming' %}Upcoming{% else %}Past workshop{% endif %}</span>
 	<h3>{{ w.title }}</h3>
 	<ul class="workshop-meta">
 		<li><span class="fas fa-calendar-alt" aria-hidden="true"></span> {{ w.dates }}</li>
@@ -9,7 +9,10 @@
 		{%- if w.format %}<li><span class="fas fa-users" aria-hidden="true"></span> {{ w.format }}</li>{% endif %}
 	</ul>
 	<p>{{ w.summary }}</p>
-	{%- if w.links %}
-	<p class="pub-links">{% for l in w.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+	{%- if w.links or w.presentations %}
+	<p class="pub-links">
+		{%- for l in w.links %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor -%}
+		{%- if w.presentations %}<a href="{{ '/presentations.html' | relative_url }}#{{ w.presentations }}"><span class="fas fa-lock" aria-hidden="true"></span> Presentations</a>{% endif -%}
+	</p>
 	{%- endif %}
 </article>

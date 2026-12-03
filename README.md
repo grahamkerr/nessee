@@ -31,6 +31,10 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which:
 If the password secret is missing, or a plain Drive link is found in the published page,
 the workflow stops rather than publish the links unprotected.
 
+To link a workshop to its slides: give the workshop an `id:` in `presentations.yml` (private repo)
+and the same value as `presentations:` in `_data/workshops.yml`. Its card then gets a
+"Presentations" button that opens that workshop's box (after the password).
+
 To update the slides list: edit `presentations.yml` in `nessee-private`, then go to this
 repo's **Actions** tab → **Build and deploy NESSEE** → **Run workflow**.
 

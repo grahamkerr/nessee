@@ -11,27 +11,26 @@ description: "Upcoming and past NESSEE workshops on solar flares, coronal mass e
 								<p><strong>Upcoming and past NESSEE workshops</strong></p>
 							</div>
 						</header>
-{%- assign upcoming = site.data.workshops | where: "status", "upcoming" %}
-{%- assign past = site.data.workshops | where: "status", "past" %}
+{%- include sort-workshops.html %}
 
 						<section class="wrapper">
 							<div class="inner">
 								<h3 class="major">Upcoming</h3>
-{%- if upcoming.size > 0 %}
+{%- if upcoming_ws.size > 0 %}
 								<div class="grant-cards">
-{%- for w in upcoming %}
-									{% include workshop-card.html w=w %}
+{%- for w in upcoming_ws %}
+									{% include workshop-card.html w=w state="upcoming" %}
 {%- endfor %}
 								</div>
 {%- else %}
 								<p class="sub">No workshops are scheduled at the moment. Check the <a href="news.html">News</a> page, or <a href="contact.html">get in touch</a>.</p>
 {%- endif %}
 
-{%- if past.size > 0 %}
+{%- if past_ws.size > 0 %}
 								<h3 class="major">Past workshops</h3>
 								<div class="grant-cards">
-{%- for w in past %}
-									{% include workshop-card.html w=w %}
+{%- for w in past_ws %}
+									{% include workshop-card.html w=w state="past" %}
 {%- endfor %}
 								</div>
 {%- endif %}

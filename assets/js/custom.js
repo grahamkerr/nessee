@@ -78,3 +78,18 @@ document.querySelectorAll('[data-expand]').forEach(function (a) {
 		});
 	});
 })();
+
+
+// Presentations page: a link like presentations.html#phd-2026 opens that workshop's box.
+(function () {
+	function openFromHash() {
+		var id = decodeURIComponent((location.hash || '').slice(1));
+		if (!id || id.indexOf('staticrypt') === 0) return;
+		var target = document.getElementById(id);
+		if (!target || target.tagName !== 'DETAILS') return;
+		document.querySelectorAll('.year-groups details').forEach(function (d) { d.open = (d === target); });
+		setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+	}
+	openFromHash();
+	window.addEventListener('hashchange', openFromHash);
+})();

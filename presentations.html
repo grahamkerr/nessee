@@ -25,7 +25,7 @@ sitemap: false
 								<p class="sub">Slides are shared with permission of the speakers. Please don't redistribute them without asking the speaker first.</p>
 								<div class="year-groups">
 {%- for ws in site.data.presentations %}
-									<details class="year-group"{% if forloop.first %} open{% endif %}>
+									<details class="year-group" id="{{ ws.id | default: ws.workshop | slugify }}"{% if forloop.first %} open{% endif %}>
 										<summary>{{ ws.workshop }} <span class="count">{{ ws.talks.size }} {% if ws.talks.size == 1 %}talk{% else %}talks{% endif %}</span></summary>
 										<ul class="pub-list">
 {%- for t in ws.talks %}

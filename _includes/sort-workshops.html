@@ -1,0 +1,25 @@
+{%- comment -%}
+  Splits _data/workshops.yml into upcoming_ws and past_ws by comparing each workshop's
+  `end` date with the day the site is built (UK time). Workshops without an end date
+  use `status` instead (default: upcoming).
+{%- endcomment -%}
+{%- assign today_num = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign upcoming_ws = "" | split: "" -%}
+{%- assign past_ws = "" | split: "" -%}
+{%- for w in site.data.workshops -%}
+  {%- if w.end -%}
+    {%- assign end_num = w.end | date: "%Y%m%d" | plus: 0 -%}
+    {%- if end_num < today_num -%}
+      {%- assign past_ws = past_ws | push: w -%}
+    {%- else -%}
+      {%- assign upcoming_ws = upcoming_ws | push: w -%}
+    {%- endif -%}
+  {%- elsif w.status == "past" -%}
+    {%- assign past_ws = past_ws | push: w -%}
+  {%- else -%}
+    {%- assign upcoming_ws = upcoming_ws | push: w -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- comment -%} Upcoming: soonest first (undated ones last). Past: most recent first. {%- endcomment -%}
+{%- assign upcoming_ws = upcoming_ws | sort: "end", "last" -%}
+{%- assign past_ws = past_ws | sort: "end", "first" | reverse -%}
