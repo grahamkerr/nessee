@@ -35,8 +35,12 @@
 - id: Sunpy-Intro
   title: Introduction to Sunpy 
   description: >-
-    An overview of sunpy, with some flare-specific examples. 
+    An overview of sunpy, with a worked example analysing a solar flare. 
   items:
+    - title: 'Sunpy Overview <span style="color: #ff6b6b;">(Slides coming soon)</span>'
+      type: slides
+      by: Laura Hayes
+      # link: 
     - title: "An overview of SunPy, with one solar flare"
       type: code
       by: "Laura Hayes"
