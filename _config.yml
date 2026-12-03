@@ -1,6 +1,7 @@
 # ---------------------------------------------------------------------------
 # NESSEE: Network for Exploration and Study of Solar Energetic Events
-# Site settings. Published at https://grahamkerr.github.io/nessee/
+# Site settings. Published at https://nessee-sun.github.io/
+# (GitHub organisation "nessee-sun", repository "nessee-sun.github.io")
 # ---------------------------------------------------------------------------
 title: NESSEE
 tagline: Network for Exploration and Study of Solar Energetic Events
@@ -9,9 +10,9 @@ author: Graham S. Kerr
 lang: en_GB
 timezone: Europe/London   # used to decide which workshops are upcoming or past
 
-# This is a "project site", so it lives under /nessee on grahamkerr.github.io
-url: "https://grahamkerr.github.io"
-baseurl: "/nessee"
+# This is the organisation's main site, so it lives at the root of nessee-sun.github.io
+url: "https://nessee-sun.github.io"
+baseurl: ""
 
 # Logo (by Dr. Iain Hannah). The original is images/logo/NESSEE-logo.png (+ .pdf);
 #   logo:      web-sized copy used on the About page

@@ -1,7 +1,7 @@
 # NESSEE website
 
 Website for **NESSEE**, the Network for Exploration and Study of Solar Energetic Events.
-Published at <https://grahamkerr.github.io/nessee/>. 
+Published at <https://nessee-sun.github.io/>. 
 
 ## Where things live
 
