@@ -853,3 +853,22 @@ ul.workshop-meta .fas { color: var(--accent); margin-right: 0.3em; }
 
 /* keep a linked workshop box clear of the sticky top bar */
 details.year-group { scroll-margin-top: 80px; }
+
+/* ===================== Guides page ===================== */
+/* description under a guide's heading: inset from the box edges, with space above and below */
+.guide-description {
+	color: var(--muted);
+	font-size: 0.93rem;
+	line-height: 1.55;
+	padding: 0 1.4em;
+	margin: -0.2em 0 0.9em;
+}
+
+/* each item: icon on the left; title, then name, then button, each on its own line */
+li.guide-item { display: flex; gap: 0.9em; align-items: flex-start; }
+li.guide-item > div { flex: 1; }
+li.guide-item > div > span { display: block; }
+li.guide-item .pub-title { margin-bottom: 0.3em; }
+li.guide-item .pub-venue { margin-bottom: 0.15em; }
+li.guide-item .pub-links { margin-top: 0.55em; }
+.guide-icon { color: var(--accent); width: 1.3em; text-align: center; margin-top: 0.25em; flex: 0 0 1.3em; }
