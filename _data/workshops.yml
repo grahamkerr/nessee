@@ -19,10 +19,13 @@
   dates: 2nd-3rd Dec 2026
   location: University of Glasgow, UK
   format: In person
-  summary: "&lt;placeholder text&gt;"
+  summary: >-
+    Agenda included an introduction to solar flares, an overview of useful observatories and 
+    numerical modelling approaches, and a Sunpy tutorial. Students also presented their own 
+    research and reseach plans, and discussed effective abstract writing. 
   presentations: phd-2026
-  # links:
-  #   - label: Registration
-  #     url: https://...
-  #   - label: Programme
-  #     url: https://...
+  links:
+    - label: Guides presented
+      url: https://nessee-sun.github.io/guides.html
+    # - label: Programme
+    #   url: https://...
