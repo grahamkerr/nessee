@@ -6,6 +6,7 @@
 - icon: fas fa-seedling
   title: Support early-career researchers
   text: A friendly forum to present work, meet collaborators and start new projects.
-- icon: fas fa-exchange-alt
-  title: A final Aim
-  text: 
+# Hidden for now. Remove the "# " from these three lines to show a third card again.
+# - icon: fas fa-exchange-alt
+#   title: A final Aim
+#   text:
