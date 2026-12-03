@@ -7,6 +7,8 @@
   url: news.html
 - title: Presentations
   url: presentations.html
+- title: Guides
+  url: guides.html
 - title: Contact
   url: contact.html
   cta: true

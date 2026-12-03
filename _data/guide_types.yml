@@ -1,0 +1,24 @@
+# Kinds of item a guide can contain. `type:` in guides.yml picks one of these ids.
+#   icon:   Font Awesome 5 icon name (https://fontawesome.com/v5/search?m=free)
+#   button: label on the item's link button
+- id: slides
+  icon: fas fa-file-powerpoint
+  button: Slides
+- id: code
+  icon: fab fa-github
+  button: Code
+- id: video
+  icon: fas fa-video
+  button: Watch
+- id: document
+  icon: fas fa-file-alt
+  button: Read
+- id: notebook
+  icon: fas fa-book
+  button: Notebook
+- id: data
+  icon: fas fa-database
+  button: Data
+- id: link
+  icon: fas fa-link
+  button: Open

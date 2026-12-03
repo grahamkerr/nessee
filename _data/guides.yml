@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# Guides: the Guides page is built from this. Each guide is a box that opens to show
+# its items. This page is PUBLIC, so only include links you're happy for anyone to see.
+# (Workshop slides that are for participants only belong in presentations.yml instead.)
+#
+#   id:          short name, no spaces. Lets you link straight to the box: guides.html#<id>
+#   title:       heading of the box
+#   description: optional sentence or two under the heading (HTML allowed)
+#   items:       one or more entries:
+#     title:       what it is
+#     type:        slides | code | video | document | notebook | data | link
+#                  (sets the icon and button label; see _data/guide_types.yml)
+#     by:          optional author(s)
+#     description: optional short note
+#     link:        web address (Google Drive, GitHub, YouTube, ...)
+#
+# For text over more than one line, write `description: >-` and indent the next lines.
+# ---------------------------------------------------------------------------
+
+- id: Solar-Obs
+  title: Observatories for Solar Flare Research
+  description: >-
+    An overview of observatories commonly used in flare research. Just some basic facts, 
+    links to data sources, and example images. 
+  items:
+    - title: "Space-Based Observatories for Solar Flare Research"
+      type: slides
+      by: "Graham Kerr"
+      link: https://drive.google.com/uc?export=download&id=17iZiPbc3Qb1gSbYHylptg2wf6_caT2eG
+    - title: 'Ground-Based Observatories for Solar Flare Research <span style="color: #ff6b6b;">(Slides coming soon)</span>'
+      type: slides
+      by: Graham Kerr
+      # link: 
+
+# - id: radyn-intro
+#   title: Getting started with RADYN
+#   description: Lectures and example code from the PhD workshop.
+#   items:
+#     - title: "Flare modelling: an introduction"
+#       type: slides
+#       by: Dr Graham S. Kerr
+#       link: https://drive.google.com/file/d/.../view?usp=sharing
+#     - title: Example analysis scripts
+#       type: code
+#       description: Python notebooks for reading RADYN output.
+#       link: https://github.com/...

@@ -1,0 +1,49 @@
+---
+layout: default
+title: Guides
+description: "Guides, tutorials, code and other resources from NESSEE."
+---
+				<!-- Wrapper -->
+					<section id="wrapper">
+						<header>
+							<div class="inner">
+								<h2>Guides</h2>
+								<p><strong>Tutorials, code and other resources from the network</strong></p>
+							</div>
+						</header>
+
+						<section class="wrapper">
+							<div class="inner">
+{%- if site.data.guides and site.data.guides.size > 0 %}
+								<div class="list-tools">
+									<span></span>
+									<span class="expand-tools"><a href="#" data-expand="all">Expand all</a> · <a href="#" data-expand="none">Collapse all</a></span>
+								</div>
+								<div class="year-groups">
+{%- for g in site.data.guides %}
+									<details class="year-group" id="{{ g.id | default: g.title | slugify }}">
+										<summary>{{ g.title }} <span class="count">{{ g.items.size }} {% if g.items.size == 1 %}item{% else %}items{% endif %}</span></summary>
+										{%- if g.description %}<p class="guide-description">{{ g.description }}</p>{% endif %}
+										<ul class="pub-list">
+{%- for it in g.items %}
+{%- assign t = site.data.guide_types | where: "id", it.type | first %}
+											<li class="pub guide-item">
+												<span class="guide-icon {{ t.icon | default: 'fas fa-link' }}" aria-hidden="true"></span>
+												<div>
+													<span class="pub-title">{{ it.title }}</span>
+													{%- if it.by %}<span class="pub-venue">{{ it.by }}</span>{% endif %}
+													{%- if it.description %}<span class="pub-venue">{{ it.description }}</span>{% endif %}
+													{%- if it.link %}<span class="pub-links"><a href="{{ it.link }}">{{ t.button | default: "Open" }}</a></span>{% endif %}
+												</div>
+											</li>
+{%- endfor %}
+										</ul>
+									</details>
+{%- endfor %}
+								</div>
+{%- else %}
+								<p class="sub">Guides will appear here soon.</p>
+{%- endif %}
+							</div>
+						</section>
+					</section>

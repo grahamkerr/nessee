@@ -13,6 +13,7 @@ Published at <https://nessee-sun.github.io/>.
 | Aims (cards on About) | `_data/aims.yml` |
 | Workshops | `_data/workshops.yml` |
 | News (and tags) | `_data/news.yml`, `_data/news_tags.yml` |
+| Guides (public resources) | `_data/guides.yml` (item kinds/icons: `_data/guide_types.yml`) |
 | Organisers (Contact page) | `_data/organisers.yml` (photo links can point at any web image) |
 | Logo (by Dr. Iain Hannah) | original: `images/logo/NESSEE-logo.png`/`.pdf`; web copy `NESSEE-logo-web.png`; round emblem `nessee-emblem.png` (top bar, page headers, favicon) |
 | Styles | `assets/css/site.css` |
