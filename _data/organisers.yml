@@ -7,6 +7,14 @@
     - label: Website
       url: https://grahamkerr.github.io/
 
+- name: Dr Alex J.B. Russell
+  title: University of St. Andrews
+  # photo: https://grahamkerr.github.io/images/profpic.jpg   # taken from the personal site, so it updates automatically
+  research: Senior Lecturer in Solar/Magnetospheric Theory
+  links:
+    - label: Website
+      url: https://www.st-andrews.ac.uk/mathematics-statistics/people/ar51/
+
 # - name: Dr Co-organiser
 #   title: Institution
 #   photo: images/organisers/name.jpg

@@ -3,9 +3,9 @@
 - icon: fas fa-users
   title: Build a community
   text: Bring together researchers working on solar flares, coronal mass ejections and energetic particles, across modelling, observation and instrumentation.
-- icon: fas fa-exchange-alt
-  title: Connect models and observations
-  text: Focused discussion of where models succeed and fail against high-resolution data from current and upcoming missions.
 - icon: fas fa-seedling
   title: Support early-career researchers
-  text: A friendly forum for students and postdocs to present their work, meet collaborators and start new projects.
+  text: A friendly forum to present work, meet collaborators and start new projects.
+- icon: fas fa-exchange-alt
+  title: A final Aim
+  text: 
