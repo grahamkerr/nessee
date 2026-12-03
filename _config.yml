@@ -57,4 +57,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - private-repo-template
+  - scripts
   - vendor
